@@ -32,8 +32,8 @@ export function About() {
         <section className="panel md"><div className="panel-body">
           <h2>Where not to trust it</h2>
           <ul>
-            <li>Malicious precision is about 0.26–0.36 on future incidents: most flags still need an analyst.</li>
-            <li>It works within the organisation it learned from (ROC-AUC about 0.955 on ORG-0005); it does not transfer to other organisations or log products.</li>
+            <li>On ORG-0005's future incidents, malicious precision is about 0.35: most flags still need an analyst.</li>
+            <li>It is set up for ORG-0005's Cisco ASA logs (ROC-AUC 0.954–0.959 there). The models were trained on two organisations' training windows; they do not transfer to other organisations or log products.</li>
             <li>Probabilities are not calibrated.</li>
             <li>Behaviour features count earlier records inside the uploaded file only, so the first minutes of a file score less reliably.</li>
             <li>Cisco ASA timestamps carry no time zone; they are read as UTC.</li>

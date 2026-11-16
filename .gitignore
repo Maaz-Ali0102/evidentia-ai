@@ -20,3 +20,6 @@ frontend/node_modules/
 .claude/skills/
 skills-lock.json
 .gstack/
+
+# Blind-test answer key must stay private, or the test is no longer blind
+data/blind_test/KEY_DO_NOT_UPLOAD/

@@ -12,6 +12,30 @@
 
 **What the labels mean:** they reproduce WitFoo Precinct's *automated* triage. They are not analyst-verified ground truth (dataset card).
 
+## 0. ORG-0005 focus (what the app shows)
+
+The app is set up for one organisation, ORG-0005 (mostly Cisco ASA firewall logs). Its *Training data* and
+*Model evaluation* pages show ORG-0005 only. The source is `reports/metrics/org0005.json`, written by
+`scripts/org0005_analytics.py`. No model was retrained for this: the deployed models (trained on the training
+windows of ORG-0004 and ORG-0005 together) are scored on ORG-0005's test rows with their saved thresholds.
+This is a per-organisation breakdown of the test window already scored; no setting was chosen from it.
+
+**Why ORG-0005:** training-window CV already showed that ORG-0004's suspicious and malicious rows cannot be
+told apart (CV PR-AUC 0.156; 98% of its suspicious rows share IPs with malicious rows), while ORG-0005 can
+(CV PR-AUC 0.530). The choice comes from training data, not from test scores.
+
+| ORG-0005 test window | Logistic Regression | Random Forest |
+|---|---|---|
+| Suspicious vs malicious PR-AUC (chance 0.020) | 0.338 | 0.312 |
+| ROC-AUC | 0.954 | 0.959 |
+| Malicious precision / recall / F1 at the saved threshold | 0.348 / 0.730 / 0.471 | 0.345 / 0.800 / 0.482 |
+| Incidents with at least one record flagged | 493 / 578 | 537 / 578 |
+| Three-class macro-F1 | 0.818 | 0.821 |
+| Benign vs alert macro-F1 (deterministic routing) | 1.000 | 1.000 |
+
+Isolation Forest on ORG-0005 test alerts: PR-AUC 0.162 (chance 0.020), ROC-AUC 0.922, flag rate 0.04%.
+For reference, models trained on ORG-0005 alone (split B, section 3; not deployed) reach PR-AUC 0.343 (LR) and 0.318 (RF).
+
 ---
 
 ## 1. Setup

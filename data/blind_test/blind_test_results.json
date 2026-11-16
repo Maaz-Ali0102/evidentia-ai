@@ -1,0 +1,778 @@
+{
+  "case_id": "blind-test-org-0005-labels-hidde-8589b9",
+  "files": {
+    "blind_mixed_900.csv": {
+      "events_in_file": 900,
+      "scored_targets": 900,
+      "row_text_mismatches": 0,
+      "true_counts": {
+        "suspicious": 300,
+        "benign": 300,
+        "malicious": 300
+      },
+      "logistic_regression": {
+        "n": 900,
+        "accuracy": 0.7633,
+        "macro_f1_over_3_classes": 0.7913,
+        "per_class": {
+          "benign": {
+            "precision": 1.0,
+            "recall": 0.77,
+            "f1": 0.87
+          },
+          "suspicious": {
+            "precision": 0.691,
+            "recall": 0.94,
+            "f1": 0.797
+          },
+          "malicious": {
+            "precision": 0.906,
+            "recall": 0.58,
+            "f1": 0.707
+          },
+          "not scored": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_rows_true_cols_pred": {
+          "labels": [
+            "benign",
+            "suspicious",
+            "malicious",
+            "not scored"
+          ],
+          "matrix": [
+            [
+              231,
+              0,
+              0,
+              69
+            ],
+            [
+              0,
+              282,
+              18,
+              0
+            ],
+            [
+              0,
+              126,
+              174,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "not_scored": 69,
+        "not_scored_by_true_label": {
+          "benign": 69
+        },
+        "ignoring_gate": {
+          "n": 900,
+          "accuracy": 0.84,
+          "macro_f1_over_3_classes": 0.8346,
+          "per_class": {
+            "benign": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "suspicious": {
+              "precision": 0.691,
+              "recall": 0.94,
+              "f1": 0.797
+            },
+            "malicious": {
+              "precision": 0.906,
+              "recall": 0.58,
+              "f1": 0.707
+            }
+          },
+          "confusion_rows_true_cols_pred": {
+            "labels": [
+              "benign",
+              "suspicious",
+              "malicious"
+            ],
+            "matrix": [
+              [
+                300,
+                0,
+                0
+              ],
+              [
+                0,
+                282,
+                18
+              ],
+              [
+                0,
+                126,
+                174
+              ]
+            ]
+          }
+        },
+        "hard_cases": {
+          "asa_format_benign": {
+            "n": 61,
+            "correct": 0
+          },
+          "shared_template": {
+            "n": 596,
+            "correct": 454
+          }
+        }
+      },
+      "random_forest": {
+        "n": 900,
+        "accuracy": 0.8222,
+        "macro_f1_over_3_classes": 0.8548,
+        "per_class": {
+          "benign": {
+            "precision": 1.0,
+            "recall": 0.77,
+            "f1": 0.87
+          },
+          "suspicious": {
+            "precision": 0.798,
+            "recall": 0.933,
+            "f1": 0.86
+          },
+          "malicious": {
+            "precision": 0.92,
+            "recall": 0.763,
+            "f1": 0.834
+          },
+          "not scored": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_rows_true_cols_pred": {
+          "labels": [
+            "benign",
+            "suspicious",
+            "malicious",
+            "not scored"
+          ],
+          "matrix": [
+            [
+              231,
+              0,
+              0,
+              69
+            ],
+            [
+              0,
+              280,
+              20,
+              0
+            ],
+            [
+              0,
+              71,
+              229,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "not_scored": 69,
+        "not_scored_by_true_label": {
+          "benign": 69
+        },
+        "ignoring_gate": {
+          "n": 900,
+          "accuracy": 0.8989,
+          "macro_f1_over_3_classes": 0.8982,
+          "per_class": {
+            "benign": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "suspicious": {
+              "precision": 0.798,
+              "recall": 0.933,
+              "f1": 0.86
+            },
+            "malicious": {
+              "precision": 0.92,
+              "recall": 0.763,
+              "f1": 0.834
+            }
+          },
+          "confusion_rows_true_cols_pred": {
+            "labels": [
+              "benign",
+              "suspicious",
+              "malicious"
+            ],
+            "matrix": [
+              [
+                300,
+                0,
+                0
+              ],
+              [
+                0,
+                280,
+                20
+              ],
+              [
+                0,
+                71,
+                229
+              ]
+            ]
+          }
+        },
+        "hard_cases": {
+          "asa_format_benign": {
+            "n": 61,
+            "correct": 0
+          },
+          "shared_template": {
+            "n": 596,
+            "correct": 508
+          }
+        }
+      },
+      "anomaly_flag_rate_by_true_label": {
+        "benign": 0.0,
+        "suspicious": 0.01,
+        "malicious": 0.0167
+      }
+    },
+    "blind_mixed_900.log": {
+      "events_in_file": 900,
+      "scored_targets": 900,
+      "row_text_mismatches": 0,
+      "true_counts": {
+        "suspicious": 300,
+        "benign": 300,
+        "malicious": 300
+      },
+      "logistic_regression": {
+        "n": 900,
+        "accuracy": 0.7333,
+        "macro_f1_over_3_classes": 0.7758,
+        "per_class": {
+          "benign": {
+            "precision": 1.0,
+            "recall": 0.653,
+            "f1": 0.79
+          },
+          "suspicious": {
+            "precision": 0.71,
+            "recall": 0.94,
+            "f1": 0.809
+          },
+          "malicious": {
+            "precision": 0.91,
+            "recall": 0.607,
+            "f1": 0.728
+          },
+          "not scored": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_rows_true_cols_pred": {
+          "labels": [
+            "benign",
+            "suspicious",
+            "malicious",
+            "not scored"
+          ],
+          "matrix": [
+            [
+              196,
+              0,
+              0,
+              104
+            ],
+            [
+              0,
+              282,
+              18,
+              0
+            ],
+            [
+              0,
+              115,
+              182,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "not_scored": 107,
+        "not_scored_by_true_label": {
+          "benign": 104,
+          "malicious": 3
+        },
+        "ignoring_gate": {
+          "n": 900,
+          "accuracy": 0.8489,
+          "macro_f1_over_3_classes": 0.8441,
+          "per_class": {
+            "benign": {
+              "precision": 0.99,
+              "recall": 1.0,
+              "f1": 0.995
+            },
+            "suspicious": {
+              "precision": 0.71,
+              "recall": 0.94,
+              "f1": 0.809
+            },
+            "malicious": {
+              "precision": 0.91,
+              "recall": 0.607,
+              "f1": 0.728
+            }
+          },
+          "confusion_rows_true_cols_pred": {
+            "labels": [
+              "benign",
+              "suspicious",
+              "malicious"
+            ],
+            "matrix": [
+              [
+                300,
+                0,
+                0
+              ],
+              [
+                0,
+                282,
+                18
+              ],
+              [
+                3,
+                115,
+                182
+              ]
+            ]
+          }
+        },
+        "hard_cases": {
+          "asa_format_benign": {
+            "n": 61,
+            "correct": 0
+          },
+          "shared_template": {
+            "n": 596,
+            "correct": 462
+          }
+        }
+      },
+      "random_forest": {
+        "n": 900,
+        "accuracy": 0.7867,
+        "macro_f1_over_3_classes": 0.8331,
+        "per_class": {
+          "benign": {
+            "precision": 1.0,
+            "recall": 0.653,
+            "f1": 0.79
+          },
+          "suspicious": {
+            "precision": 0.813,
+            "recall": 0.93,
+            "f1": 0.868
+          },
+          "malicious": {
+            "precision": 0.917,
+            "recall": 0.777,
+            "f1": 0.841
+          },
+          "not scored": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_rows_true_cols_pred": {
+          "labels": [
+            "benign",
+            "suspicious",
+            "malicious",
+            "not scored"
+          ],
+          "matrix": [
+            [
+              196,
+              0,
+              0,
+              104
+            ],
+            [
+              0,
+              279,
+              21,
+              0
+            ],
+            [
+              0,
+              64,
+              233,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "not_scored": 107,
+        "not_scored_by_true_label": {
+          "benign": 104,
+          "malicious": 3
+        },
+        "ignoring_gate": {
+          "n": 900,
+          "accuracy": 0.9022,
+          "macro_f1_over_3_classes": 0.9013,
+          "per_class": {
+            "benign": {
+              "precision": 0.99,
+              "recall": 1.0,
+              "f1": 0.995
+            },
+            "suspicious": {
+              "precision": 0.813,
+              "recall": 0.93,
+              "f1": 0.868
+            },
+            "malicious": {
+              "precision": 0.917,
+              "recall": 0.777,
+              "f1": 0.841
+            }
+          },
+          "confusion_rows_true_cols_pred": {
+            "labels": [
+              "benign",
+              "suspicious",
+              "malicious"
+            ],
+            "matrix": [
+              [
+                300,
+                0,
+                0
+              ],
+              [
+                0,
+                279,
+                21
+              ],
+              [
+                3,
+                64,
+                233
+              ]
+            ]
+          }
+        },
+        "hard_cases": {
+          "asa_format_benign": {
+            "n": 61,
+            "correct": 0
+          },
+          "shared_template": {
+            "n": 596,
+            "correct": 511
+          }
+        }
+      },
+      "anomaly_flag_rate_by_true_label": {
+        "benign": 0.0,
+        "suspicious": 0.01,
+        "malicious": 0.0067
+      }
+    },
+    "firewall_stream_0100_0300.csv": {
+      "events_in_file": 17807,
+      "scored_targets": 450,
+      "row_text_mismatches": 0,
+      "true_counts": {
+        "suspicious": 150,
+        "benign": 150,
+        "malicious": 150
+      },
+      "logistic_regression": {
+        "n": 450,
+        "accuracy": 0.9511,
+        "macro_f1_over_3_classes": 0.9587,
+        "per_class": {
+          "benign": {
+            "precision": 1.0,
+            "recall": 0.953,
+            "f1": 0.976
+          },
+          "suspicious": {
+            "precision": 0.93,
+            "recall": 0.973,
+            "f1": 0.951
+          },
+          "malicious": {
+            "precision": 0.972,
+            "recall": 0.927,
+            "f1": 0.949
+          },
+          "not scored": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_rows_true_cols_pred": {
+          "labels": [
+            "benign",
+            "suspicious",
+            "malicious",
+            "not scored"
+          ],
+          "matrix": [
+            [
+              143,
+              0,
+              0,
+              7
+            ],
+            [
+              0,
+              146,
+              4,
+              0
+            ],
+            [
+              0,
+              11,
+              139,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "not_scored": 7,
+        "not_scored_by_true_label": {
+          "benign": 7
+        },
+        "ignoring_gate": {
+          "n": 450,
+          "accuracy": 0.9667,
+          "macro_f1_over_3_classes": 0.9666,
+          "per_class": {
+            "benign": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "suspicious": {
+              "precision": 0.93,
+              "recall": 0.973,
+              "f1": 0.951
+            },
+            "malicious": {
+              "precision": 0.972,
+              "recall": 0.927,
+              "f1": 0.949
+            }
+          },
+          "confusion_rows_true_cols_pred": {
+            "labels": [
+              "benign",
+              "suspicious",
+              "malicious"
+            ],
+            "matrix": [
+              [
+                150,
+                0,
+                0
+              ],
+              [
+                0,
+                146,
+                4
+              ],
+              [
+                0,
+                11,
+                139
+              ]
+            ]
+          }
+        },
+        "hard_cases": {
+          "asa_format_benign": {
+            "n": 4,
+            "correct": 0
+          },
+          "shared_template": {
+            "n": 300,
+            "correct": 285
+          }
+        }
+      },
+      "random_forest": {
+        "n": 450,
+        "accuracy": 0.9378,
+        "macro_f1_over_3_classes": 0.9453,
+        "per_class": {
+          "benign": {
+            "precision": 1.0,
+            "recall": 0.953,
+            "f1": 0.976
+          },
+          "suspicious": {
+            "precision": 0.891,
+            "recall": 0.98,
+            "f1": 0.933
+          },
+          "malicious": {
+            "precision": 0.978,
+            "recall": 0.88,
+            "f1": 0.926
+          },
+          "not scored": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_rows_true_cols_pred": {
+          "labels": [
+            "benign",
+            "suspicious",
+            "malicious",
+            "not scored"
+          ],
+          "matrix": [
+            [
+              143,
+              0,
+              0,
+              7
+            ],
+            [
+              0,
+              147,
+              3,
+              0
+            ],
+            [
+              0,
+              18,
+              132,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "not_scored": 7,
+        "not_scored_by_true_label": {
+          "benign": 7
+        },
+        "ignoring_gate": {
+          "n": 450,
+          "accuracy": 0.9533,
+          "macro_f1_over_3_classes": 0.9532,
+          "per_class": {
+            "benign": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "suspicious": {
+              "precision": 0.891,
+              "recall": 0.98,
+              "f1": 0.933
+            },
+            "malicious": {
+              "precision": 0.978,
+              "recall": 0.88,
+              "f1": 0.926
+            }
+          },
+          "confusion_rows_true_cols_pred": {
+            "labels": [
+              "benign",
+              "suspicious",
+              "malicious"
+            ],
+            "matrix": [
+              [
+                150,
+                0,
+                0
+              ],
+              [
+                0,
+                147,
+                3
+              ],
+              [
+                0,
+                18,
+                132
+              ]
+            ]
+          }
+        },
+        "hard_cases": {
+          "asa_format_benign": {
+            "n": 4,
+            "correct": 0
+          },
+          "shared_template": {
+            "n": 300,
+            "correct": 279
+          }
+        }
+      },
+      "anomaly_flag_rate_by_true_label": {
+        "benign": 0.0,
+        "suspicious": 0.0,
+        "malicious": 0.0
+      }
+    }
+  }
+}

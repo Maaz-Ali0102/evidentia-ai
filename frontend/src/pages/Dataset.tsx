@@ -4,15 +4,13 @@ import { Markdown } from "../components/Markdown";
 import { Spinner } from "../components/ui";
 
 const FIGS: [string, string][] = [
-  ["eda01_class_distribution.png", "Malicious is 0.36% of training records"],
-  ["eda02_org_class_mix.png", "Only two organisations carry alerts"],
-  ["eda03_hourly_daily.png", "Malicious activity comes in bursts"],
-  ["eda04_message_types.png", "Alerts come from two event types"],
-  ["eda05_missing_values.png", "Missing fields differ by class"],
-  ["eda06_message_length.png", "Message length by class"],
-  ["eda07_split_coverage.png", "Train and test windows per organisation"],
-  ["eda08_duplicates.png", "Repeated texts and conflicting labels"],
-  ["eda09_leakage_evidence.png", "Columns removed because they leak the label"],
+  ["org5_01_class_distribution.png", "Malicious is under 1% of training records"],
+  ["org5_02_hourly.png", "Malicious activity comes in bursts"],
+  ["org5_03_message_types.png", "Almost all alerts are one event type"],
+  ["org5_04_missing_values.png", "Missing fields differ by class"],
+  ["org5_05_message_length.png", "Message length by class"],
+  ["org5_06_split.png", "Training and test windows"],
+  ["org5_07_duplicates.png", "Repeated texts and conflicting labels"],
 ];
 
 export function Dataset() {
@@ -23,9 +21,9 @@ export function Dataset() {
       <div className="page-head">
         <div>
           <span className="eyebrow">Under the hood</span>
-          <h1>Training data</h1>
-          <p>WitFoo Precinct6 (Hugging Face, v2.1.0): 2,011,674 live security-log records from four organisations, July 2024.
-            Every statistic below uses the training window only.</p>
+          <h1>ORG-0005 data</h1>
+          <p>Evidentia is set up for one organisation: ORG-0005 of WitFoo Precinct6 (Hugging Face, v2.1.0), 576,817 security-log records, mostly Cisco ASA firewall events.
+            Every statistic below uses ORG-0005's training window only.</p>
         </div>
       </div>
       <div className="figure-grid">

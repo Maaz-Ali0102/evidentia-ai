@@ -1,0 +1,568 @@
+{
+  "organisation": "ORG-0005",
+  "product": "Cisco ASA firewall and related network logs",
+  "cutoff_utc": "2024-07-27 00:00",
+  "note": "Deployed models (trained on ORG-0004 + ORG-0005 training windows) scored on ORG-0005 rows only, with their saved thresholds. No model trained or tuned here.",
+  "eda": {
+    "rows_total": 576817,
+    "time_span_hours": 18.8,
+    "train_rows": 309956,
+    "test_rows": 266861,
+    "train_labels": {
+      "benign": {
+        "rows": 259642,
+        "pct": 83.77
+      },
+      "suspicious": {
+        "rows": 47660,
+        "pct": 15.38
+      },
+      "malicious": {
+        "rows": 2654,
+        "pct": 0.86
+      }
+    },
+    "split_sizes": {
+      "train": {
+        "benign": 259642,
+        "suspicious": 47660,
+        "malicious": 2654
+      },
+      "test": {
+        "benign": 222084,
+        "suspicious": 43895,
+        "malicious": 882
+      }
+    },
+    "incidents": {
+      "train": 802,
+      "test": 578
+    },
+    "train_malicious_dropped_crossing_incidents": 136,
+    "message_types_distinct": 38,
+    "alert_rows_top_message_type": {
+      "type": "firewall_action",
+      "pct_of_alerts": 99.97
+    },
+    "message_types_with_alerts": 6,
+    "malicious_peak_hour_utc": {
+      "hour": 11,
+      "pct_of_malicious": 53.88
+    },
+    "missing_rate_by_label": {
+      "src_ip": {
+        "benign": 0.9459,
+        "suspicious": 0.0,
+        "malicious": 0.0
+      },
+      "dst_ip": {
+        "benign": 0.931,
+        "suspicious": 0.0,
+        "malicious": 0.0
+      },
+      "src_port": {
+        "benign": 0.9463,
+        "suspicious": 0.0141,
+        "malicious": 0.0102
+      },
+      "dst_port": {
+        "benign": 0.9463,
+        "suspicious": 0.0141,
+        "malicious": 0.0102
+      },
+      "protocol": {
+        "benign": 1.0,
+        "suspicious": 0.0002,
+        "malicious": 0.0011
+      },
+      "action": {
+        "benign": 0.9868,
+        "suspicious": 0.0,
+        "malicious": 0.0
+      },
+      "severity": {
+        "benign": 0.0029,
+        "suspicious": 0.0,
+        "malicious": 0.0
+      },
+      "message_type": {
+        "benign": 0.0,
+        "suspicious": 0.0,
+        "malicious": 0.0
+      }
+    },
+    "duplicate_text_share": {
+      "benign": 0.2351,
+      "suspicious": 0.2319,
+      "malicious": 0.4344
+    },
+    "malicious_templates_digit_masked": 9,
+    "malicious_rows_text_also_other_label_pct": 17.75,
+    "message_length_median": {
+      "benign": 161.0,
+      "suspicious": 157.0,
+      "malicious": 159.0
+    }
+  },
+  "evaluation": {
+    "stage1_benign_vs_alert": {
+      "logreg": {
+        "threshold": 0.5,
+        "n": 266861,
+        "n_positive": 44777,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "benign": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 222084
+          },
+          "alert": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 44777
+          }
+        },
+        "pr_auc_positive": 1.0,
+        "roc_auc": 1.0,
+        "positive_rate_baseline": 0.1678,
+        "confusion_matrix": [
+          [
+            222084,
+            0
+          ],
+          [
+            0,
+            44777
+          ]
+        ]
+      },
+      "random_forest": {
+        "threshold": 0.5,
+        "n": 266861,
+        "n_positive": 44777,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "per_class": {
+          "benign": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 222084
+          },
+          "alert": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 44777
+          }
+        },
+        "pr_auc_positive": 1.0,
+        "roc_auc": 1.0,
+        "positive_rate_baseline": 0.1678,
+        "confusion_matrix": [
+          [
+            222084,
+            0
+          ],
+          [
+            0,
+            44777
+          ]
+        ]
+      }
+    },
+    "stage2_suspicious_vs_malicious": {
+      "logreg": {
+        "at_0.5": {
+          "threshold": 0.5,
+          "n": 44777,
+          "n_positive": 882,
+          "accuracy": 0.9598,
+          "macro_f1": 0.7271,
+          "per_class": {
+            "suspicious": {
+              "precision": 0.9984,
+              "recall": 0.9606,
+              "f1": 0.9791,
+              "support": 43895
+            },
+            "malicious": {
+              "precision": 0.3198,
+              "recall": 0.9229,
+              "f1": 0.4751,
+              "support": 882
+            }
+          },
+          "pr_auc_positive": 0.3375,
+          "roc_auc": 0.9538,
+          "positive_rate_baseline": 0.0197,
+          "confusion_matrix": [
+            [
+              42164,
+              1731
+            ],
+            [
+              68,
+              814
+            ]
+          ]
+        },
+        "at_saved_threshold": {
+          "threshold": 0.8539,
+          "n": 44777,
+          "n_positive": 882,
+          "accuracy": 0.9678,
+          "macro_f1": 0.7274,
+          "per_class": {
+            "suspicious": {
+              "precision": 0.9945,
+              "recall": 0.9725,
+              "f1": 0.9834,
+              "support": 43895
+            },
+            "malicious": {
+              "precision": 0.3481,
+              "recall": 0.7302,
+              "f1": 0.4714,
+              "support": 882
+            }
+          },
+          "pr_auc_positive": 0.3375,
+          "roc_auc": 0.9538,
+          "positive_rate_baseline": 0.0197,
+          "confusion_matrix": [
+            [
+              42689,
+              1206
+            ],
+            [
+              238,
+              644
+            ]
+          ]
+        },
+        "feature_set": "context",
+        "incident_level": {
+          "incidents": 578,
+          "detected": 493,
+          "recall": 0.8529
+        }
+      },
+      "random_forest": {
+        "at_0.5": {
+          "threshold": 0.5,
+          "n": 44777,
+          "n_positive": 882,
+          "accuracy": 0.9612,
+          "macro_f1": 0.7275,
+          "per_class": {
+            "suspicious": {
+              "precision": 0.9977,
+              "recall": 0.9626,
+              "f1": 0.9799,
+              "support": 43895
+            },
+            "malicious": {
+              "precision": 0.3239,
+              "recall": 0.8912,
+              "f1": 0.4751,
+              "support": 882
+            }
+          },
+          "pr_auc_positive": 0.3119,
+          "roc_auc": 0.9585,
+          "positive_rate_baseline": 0.0197,
+          "confusion_matrix": [
+            [
+              42254,
+              1641
+            ],
+            [
+              96,
+              786
+            ]
+          ]
+        },
+        "at_saved_threshold": {
+          "threshold": 0.8399,
+          "n": 44777,
+          "n_positive": 882,
+          "accuracy": 0.9661,
+          "macro_f1": 0.7321,
+          "per_class": {
+            "suspicious": {
+              "precision": 0.9959,
+              "recall": 0.9694,
+              "f1": 0.9825,
+              "support": 43895
+            },
+            "malicious": {
+              "precision": 0.3446,
+              "recall": 0.8005,
+              "f1": 0.4817,
+              "support": 882
+            }
+          },
+          "pr_auc_positive": 0.3119,
+          "roc_auc": 0.9585,
+          "positive_rate_baseline": 0.0197,
+          "confusion_matrix": [
+            [
+              42552,
+              1343
+            ],
+            [
+              176,
+              706
+            ]
+          ]
+        },
+        "feature_set": "context",
+        "incident_level": {
+          "incidents": 578,
+          "detected": 537,
+          "recall": 0.9291
+        }
+      }
+    },
+    "three_class_hierarchical": {
+      "logreg": {
+        "n": 266861,
+        "accuracy": 0.9946,
+        "macro_precision": 0.7809,
+        "macro_recall": 0.9009,
+        "macro_f1": 0.8183,
+        "per_class": {
+          "benign": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 222084
+          },
+          "suspicious": {
+            "precision": 0.9945,
+            "recall": 0.9725,
+            "f1": 0.9834,
+            "support": 43895
+          },
+          "malicious": {
+            "precision": 0.3481,
+            "recall": 0.7302,
+            "f1": 0.4714,
+            "support": 882
+          }
+        },
+        "labels": [
+          "benign",
+          "suspicious",
+          "malicious"
+        ],
+        "confusion_matrix": [
+          [
+            222084,
+            0,
+            0
+          ],
+          [
+            0,
+            42689,
+            1206
+          ],
+          [
+            0,
+            238,
+            644
+          ]
+        ]
+      },
+      "random_forest": {
+        "n": 266861,
+        "accuracy": 0.9943,
+        "macro_precision": 0.7801,
+        "macro_recall": 0.9233,
+        "macro_f1": 0.8214,
+        "per_class": {
+          "benign": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 222084
+          },
+          "suspicious": {
+            "precision": 0.9959,
+            "recall": 0.9694,
+            "f1": 0.9825,
+            "support": 43895
+          },
+          "malicious": {
+            "precision": 0.3446,
+            "recall": 0.8005,
+            "f1": 0.4817,
+            "support": 882
+          }
+        },
+        "labels": [
+          "benign",
+          "suspicious",
+          "malicious"
+        ],
+        "confusion_matrix": [
+          [
+            222084,
+            0,
+            0
+          ],
+          [
+            0,
+            42552,
+            1343
+          ],
+          [
+            0,
+            176,
+            706
+          ]
+        ]
+      }
+    },
+    "all_benign_accuracy": 0.8322,
+    "isolation_forest_alerts": {
+      "threshold": 0.3966,
+      "n": 44777,
+      "n_positive": 882,
+      "accuracy": 0.9803,
+      "macro_f1": 0.5039,
+      "per_class": {
+        "suspicious": {
+          "precision": 0.9805,
+          "recall": 0.9998,
+          "f1": 0.99,
+          "support": 43895
+        },
+        "malicious": {
+          "precision": 0.4706,
+          "recall": 0.0091,
+          "f1": 0.0178,
+          "support": 882
+        }
+      },
+      "pr_auc_positive": 0.1617,
+      "roc_auc": 0.9222,
+      "positive_rate_baseline": 0.0197,
+      "confusion_matrix": [
+        [
+          43886,
+          9
+        ],
+        [
+          874,
+          8
+        ]
+      ],
+      "flag_rate": 0.0004
+    },
+    "reference_trained_on_org0005_only": {
+      "logreg": {
+        "pr_auc": 0.3428,
+        "roc_auc": 0.955,
+        "malicious_precision": 0.359,
+        "malicious_recall": 0.4172,
+        "incident_level": {
+          "incidents": 578,
+          "detected": 301,
+          "recall": 0.5208
+        }
+      },
+      "random_forest": {
+        "pr_auc": 0.3181,
+        "roc_auc": 0.9598,
+        "malicious_precision": 0.3496,
+        "malicious_recall": 0.7619,
+        "incident_level": {
+          "incidents": 578,
+          "detected": 520,
+          "recall": 0.8997
+        }
+      }
+    },
+    "relationship_mapper": {
+      "source": "reports/metrics/relations.json (ORG-0005 block)",
+      "test": {
+        "queries_sampled": 882,
+        "pairs": 9182,
+        "positive_pairs": 418,
+        "temporal_only": {
+          "queries": 458,
+          "p_at_5": 0.2188,
+          "mrr": 0.5765,
+          "recall_at_10": 0.5725,
+          "candidate_recall": 0.228
+        },
+        "entity_only": {
+          "queries": 458,
+          "p_at_5": 0.1236,
+          "mrr": 0.316,
+          "recall_at_10": 0.591,
+          "candidate_recall": 0.228
+        },
+        "semantic_only": {
+          "queries": 458,
+          "p_at_5": 0.1013,
+          "mrr": 0.2395,
+          "recall_at_10": 0.5901,
+          "candidate_recall": 0.228
+        },
+        "equal_average": {
+          "queries": 458,
+          "p_at_5": 0.1638,
+          "mrr": 0.4598,
+          "recall_at_10": 0.5474,
+          "candidate_recall": 0.228
+        },
+        "combined_learned": {
+          "queries": 458,
+          "p_at_5": 0.2188,
+          "mrr": 0.5765,
+          "recall_at_10": 0.5725,
+          "candidate_recall": 0.228
+        },
+        "unconstrained_lr_diagnostic": {
+          "queries": 458,
+          "p_at_5": 0.2148,
+          "mrr": 0.6218,
+          "recall_at_10": 0.5626,
+          "candidate_recall": 0.228
+        }
+      },
+      "weights": {
+        "coef": [
+          7.4595,
+          0.0,
+          0.0
+        ],
+        "intercept": -7.1265,
+        "mix": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "tau": 300.0,
+        "features": [
+          "temporal",
+          "entity",
+          "semantic"
+        ],
+        "trained": "2026-11-10 05:48",
+        "train_pairs": 31487,
+        "train_positive": 8018,
+        "selection": "non-negative mix maximising mean train MRR (simplex grid, step 0.05) + 1-D logistic calibration",
+        "train_mrr": 0.8477
+      },
+      "caveat": "WitFoo built incidents partly from shared hosts and time, so entity and temporal signals are favoured by this ground truth."
+    }
+  }
+}

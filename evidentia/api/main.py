@@ -97,7 +97,7 @@ def figure(name: str):
 
 @app.get("/api/reports/eda-summary")
 def eda_summary():
-    return {"markdown": (ROOT / "reports" / "eda_summary.md").read_text(encoding="utf-8")}
+    return {"markdown": (ROOT / "reports" / "org0005_summary.md").read_text(encoding="utf-8")}
 
 
 # ---------------------------------------------------------------------------------------- cases
