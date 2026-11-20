@@ -17,7 +17,10 @@ frontend/node_modules/
 
 # Local-only: AI assistant skills and tool state (not project code)
 .agents/
-.claude/skills/
+.claude/
+CLAUDE.md
+.github/copilot-instructions.md
+.copilot/
 skills-lock.json
 .gstack/
 

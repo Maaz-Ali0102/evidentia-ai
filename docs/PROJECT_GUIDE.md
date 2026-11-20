@@ -212,7 +212,7 @@ EVIDENTIA AI/
 ├── cases/                      cases created in the app (local only, not on GitHub)
 ├── requirements.txt            the Python libraries needed
 ├── .env.example                template for the Gemini key (the real .env is never on GitHub)
-└── README.md, CLAUDE.md        project overview and project rules
+└── README.md                 project overview
 ```
 
 ### `scripts/`: what each script does

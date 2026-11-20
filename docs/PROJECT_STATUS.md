@@ -153,4 +153,3 @@ Full discussion: `reports/ML_REPORT.md` §9 and §11.
   - **Waived, with reasons in `.taste-skill/waivers.json`:** one-screen hero, scroll moment, equal side margins (sidebar app shell), skip link, React root.
   - **Still open, landing-page rules:** a one-screen hero (`screen-short`, `hero-fold`), "text-only section", and an h1 naming a product category.
 - **Seed:** 42.
-- **gstack:** installed globally; `CLAUDE.md` recommends it to teammates (team mode, optional).
